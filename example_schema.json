@@ -1,0 +1,129 @@
+{
+  "anyOf": [
+    {
+      "$ref": "#/definitions/ReadRequest"
+    },
+    {
+      "$ref": "#/definitions/WriteRequest"
+    }
+  ],
+  "definitions": {
+    "ReadRequest": {
+      "type": "object",
+      "required": [
+        "type",
+        "read"
+      ],
+      "properties": {
+        "type": {
+          "const": "read"
+        },
+        "read": {
+          "$ref": "#/definitions/Read"
+        }
+      }
+    },
+    "Read": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "car": {
+          "$ref": "#/definitions/Car"
+        },
+        "motorcycle": {
+          "$ref": "#/definitions/Motorcycle"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "car"
+          ]
+        },
+        {
+          "required": [
+            "motorcycle"
+          ]
+        }
+      ]
+    },
+    "Car": {
+      "type": "object",
+      "properties": {
+        "filter": {
+          "type": "object",
+          "properties": {
+            "carUID": {
+              "$ref": "#/definitions/FilterToggle"
+            }
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "properties": {
+            "carBatteryID": {
+              "$ref": "#/definitions/AttributeToggle"
+            }
+          }
+        }
+      }
+    },
+    "Motorcycle": {
+      "type": "object",
+      "properties": {
+        "filter": {
+          "type": "object",
+          "properties": {
+            "motorcycleUID": {
+              "$ref": "#/definitions/FilterToggle"
+            }
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "properties": {
+            "motorcycleBatteryID": {
+              "$ref": "#/definitions/AttributeToggle"
+            }
+          }
+        }
+      }
+    },
+    "FilterToggle": {
+      "anyOf": [
+        {
+          "const": true
+        },
+        {
+          "$ref": "#/definitions/FilterSettings"
+        }
+      ]
+    },
+    "AttributeToggle": {
+      "anyOf": [
+        {
+          "const": true
+        },
+        {
+          "$ref": "#/definitions/AttributeSettings"
+        }
+      ]
+    },
+    "FilterSettings": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array"
+        }
+      }
+    },
+    "AttributeSettings": {
+      "type": "object",
+      "properties": {
+        "alias": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
